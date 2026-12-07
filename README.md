@@ -5,6 +5,20 @@ Forum: https://www.gibberlings3.net/forums/topic/30169-out-brief-candlekeep-mod-
 
 Preserved with on GitHub for posterity with its author's permission.
 
+## Version 1.3.1 (maintenance update 2026-12-06)
+
+- Sorcerers can choose Vanishing Act at level-up (the Class Spell Tool call listed only bards and mages).
+- No game file is replaced any more. `MISC61.ITM` (the game's Bottle of Wine) is patched into the mod's wine instead of replaced; on BGEE without SoD, where the bottle has no use, the drinking ability is added.
+- `CMISC61.BAM` renamed to `WINEC_#.BAM` (the wine description picture; `WINE_#.ITM` and `MISC61` point at it).
+- `SPROTECT.BAM` renamed to `FIRBDA_#.BAM`: the mod's version had replaced the Protection from Evil animation for every spell; now only Firebead's protection (`FIRBD1_#.SPL`) uses it.
+- `8100.INI` no longer shipped: it took the sounds away from every hobgoblin in the game. Kernak now gets his own silent copy of the hobgoblin animation in a free animation slot found at install time (`lib/obc_anim_slot.tpa`, adapted from Sub-Zero).
+- `SOUNDOFF.IDS` no longer shipped: the mod did not use it, and its copy renumbered DIALOG_HOSTILE and DIALOG_DEFAULT for every mod installed later.
+- The wine is shared with Adventurer's Miscellany by the same author. Both mods carried their own versions of 21 wine files under the same names, so the one installed last replaced the other's wine. Both now ship one shared set (`tx_wine`, this mod's newer 2021 version), installed only once whichever mod comes first.
+- One of the two lines a drunk character may shout (`WINEAT_#.SPL`) was a raw string number; it now says "Are you talkin' to me?".
+- Vanishing Act is registered for Tweaks Anthology's Explicit Cast Warnings (`lib/ecw_lib.tpa`).
+- README: the 8100.INI note was wrong (the file did not add a falling sound, it removed the other sounds); corrected.
+- Tested: BGEE + SoD, BGEE without SoD and EET private copies, 0 10 9021 9023 9040 9000 installed and uninstalled; WeiDU.log and override identical each time. Checked after install: no game-named file from the mod in override, the wine's ability and 6 effects, Kernak's new slot (0x8101) with its INI and ANIMATE.IDS line, Firebead's spell animation, Vanishing Act on the cast list and with class 19 (Sorcerer) in the Class Spell Tool table. Shared wine: installed alone and in both orders with Adventurer's Miscellany 1.3.1 (BGEE + SoD, EET); the second mod leaves the wine alone, identical after uninstall.
+
 ## Version 1.3.0 (maintenance update 2026-12-06)
 
 - New component 10, "No reputation loss for winning the fight at the Candlekeep gate" (recommended): after the bounty hunters (Iasmann, Kernak, Bilfia) are beaten, Vigaec Zuran's scolding no longer costs 1 reputation; the six `ReputationInc(-1)` actions in `VIGAEC_#.DLG` are removed, the dialogue and the journal entry stay. A player asked for this on the Gibberlings3 thread (2021).
